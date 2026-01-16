@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container admin-container">
+        <div class="header">
+            <h2>Admin Panel</h2>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <h3>Search Complaints</h3>
+        <form method="get" class="search-form">
+            <input type="text" name="user" placeholder="Search by Username">
+            <input type="date" name="date">
+            <button type="submit">Search</button>
+        </form>
+        
+        <hr>
+
+        <h3>All User Complaints</h3>
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.username }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.description }}</td>
+                <td>{{ complaint.created_at.split(' ')[0] }}</td>
+                <td class="{{ complaint.status.lower() }}">{{ complaint.status }}</td>
+                <td>
+                    {% if complaint.status == 'Pending' %}
+                    <form action="{{ url_for('resolve', complaint_id=complaint.id) }}" method="post">
+                        <button type="submit" class="resolve-btn">Resolve</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No complaints found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

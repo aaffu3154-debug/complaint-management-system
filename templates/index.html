@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Welcome, {{ session.username }}!</h2>
+            <a href="{{ url_for('login.html') }}">Logout</a>
+        </div>
+        
+        <h3>Lodge a New Complaint</h3>
+        <form action="{{ url_for('lodge_complaint') }}" method="post">
+            <label>Title</label>
+            <input type="text" name="title" required>
+            <label>Description</label>
+            <textarea name="description" required></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+
+        <hr>
+
+        <h3>Your Past Complaints</h3>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.description }}</td>
+                <td>{{ complaint.created_at.split(' ')[0] }}</td>
+                <td class="{{ complaint.status.lower() }}">{{ complaint.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No complaints found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
